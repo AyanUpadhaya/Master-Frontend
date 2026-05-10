@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Share+Tech+Mono&display=swap");
+
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #f0f0f0;
+}
+
+.password-generator-container {
+  background-color: #2c3e50; /* Darker blue-grey */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  color: #4caf50; /* Green highlight */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.password-display {
+  background-color: #1a242f; /* Even darker */
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.generated-password {
+  flex-grow: 1;
+  text-align: left;
+  margin: 0;
+  font-family: "Share Tech Mono", monospace; /* Monospace for passwords */
+  font-size: 1.4em;
+  color: #e0e0e0;
+  word-break: break-all; /* Ensures long passwords wrap */
+  user-select: all; /* Allows easy selection */
+}
+
+.copy-button {
+  background-color: #4caf50; /* Green */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9em;
+  margin-left: 15px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.copy-button:hover {
+  background-color: #45a049;
+  transform: translateY(-1px);
+}
+
+.copy-button:active {
+  transform: translateY(0);
+}
+
+#copyStatus {
+  margin-top: 10px; /* Adjust spacing with display */
+  margin-bottom: 10px;
+  color: #66bb6a; /* Lighter green */
+  font-size: 0.9em;
+}
+#errStatus {
+  margin-top: 10px; /* Adjust spacing with display */
+  margin-bottom: 10px;
+  color: #ee9292; /* Lighter green */
+  font-size: 0.9em;
+}
+
+#copyStatus.show {
+    opacity: 1 !important;
+}
+#errStatus.show {
+    opacity: 1 !important;
+}
+
+.controls {
+  margin-top: 20px;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.control-group:last-of-type {
+  border-bottom: none;
+}
+
+.control-group label {
+  font-size: 1.1em;
+  color: #c0c0c0;
+  cursor: pointer; /* Indicate it's interactive */
+}
+
+.control-group input[type="range"] {
+  flex-grow: 1;
+  margin: 0 15px;
+  /* -webkit-appearance: none; */
+  height: 8px;
+  background: #3a506b; /* Darker blue for track */
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #4caf50; /* Green thumb */
+  cursor: grab;
+  border: 2px solid #f0f0f0;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.control-group span {
+  font-family: "Share Tech Mono", monospace;
+  font-size: 1.2em;
+  color: #e0e0e0;
+  min-width: 25px; /* Prevent jitter */
+  text-align: right;
+}
+
+.checkbox-group {
+  justify-content: flex-start; /* Align checkboxes to the left */
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between checkbox and text */
+}
+
+.checkbox-group input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #4caf50;
+  border-radius: 4px;
+  background-color: #1a242f;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.checkbox-group input[type="checkbox"]:checked {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+.checkbox-group input[type="checkbox"]:checked::after {
+  content: "✔";
+  color: white;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.generate-button {
+  width: 100%;
+  background-color: #2196f3; /* Blue */
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-top: 25px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.generate-button:hover {
+  background-color: #1976d2;
+  transform: translateY(-2px);
+}
+
+.generate-button:active {
+  transform: translateY(0);
+}

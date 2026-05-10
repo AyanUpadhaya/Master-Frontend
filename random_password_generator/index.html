@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="password-generator-container">
+      <h1>Password Generator</h1>
+
+      <div class="password-display">
+        <p class="generated-password"></p>
+        <button class="copy-button">Copy</button>
+      </div>
+       <p id="copyStatus" style="opacity: 0; transition: opacity 0.5s ease-out;"></p>
+       <p id="errStatus" style="opacity: 0; transition: opacity 0.5s ease-out;"></p>
+
+      <div class="controls">
+        <div class="control-group">
+          <label htmlFor="password-length">Password Length:</label>
+          <input
+            type="range"
+            id="password-length"
+            min="6"
+            max="30"
+            id="passwordLength"
+          />
+          <span id="passwordLengthValue"></span>
+        </div>
+
+        <div class="control-group checkbox-group">
+          <label>
+            <input type="checkbox" id="includeUppercase" />
+            Include Uppercase
+          </label>
+        </div>
+
+        <div class="control-group checkbox-group">
+          <label>
+            <input type="checkbox" id="includeLowercase" />
+            Include Lowercase
+          </label>
+        </div>
+
+        <div class="control-group checkbox-group">
+          <label>
+            <input type="checkbox" id="includeNumbers" />
+            Include Numbers
+          </label>
+        </div>
+
+        <div class="control-group checkbox-group">
+          <label>
+            <input type="checkbox" id="includeSymbols" />
+            Include Symbols
+          </label>
+        </div>
+
+        <button class="generate-button">Generate Password</button>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
